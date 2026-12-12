@@ -310,3 +310,23 @@ test('returns variant option values ordered by position', function () {
     expect($variant->load('values')->values->pluck('position')->all())
         ->toBe([1, 2, 3]);
 });
+
+test('identifier is the sku when one is set', function () {
+    $variant = ProductVariant::factory()->create(['sku' => 'SKU-123']);
+
+    expect($variant->getIdentifier())->toBe('SKU-123');
+});
+
+test('identifier falls back to the public id when the variant has no sku', function () {
+    $variant = ProductVariant::factory()->create(['sku' => null]);
+
+    expect($variant->sku)->toBeNull()
+        ->and($variant->getIdentifier())->toBe($variant->public_id)
+        ->and($variant->getIdentifier())->not->toBeEmpty();
+});
+
+test('identifier falls back to the public id when the sku is empty', function () {
+    $variant = ProductVariant::factory()->make(['sku' => '']);
+
+    expect($variant->getIdentifier())->toBe($variant->public_id);
+});

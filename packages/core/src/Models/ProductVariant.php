@@ -250,7 +250,9 @@ class ProductVariant extends Base implements HasThumbnailImage, Purchasable, Tra
      */
     public function getIdentifier(): string
     {
-        return $this->sku;
+        // `sku` is nullable, but order lines require a non-null identifier,
+        // so fall back to the variant's stable public id when no SKU is set.
+        return filled($this->sku) ? $this->sku : $this->public_id;
     }
 
     public function images(): BelongsToMany
