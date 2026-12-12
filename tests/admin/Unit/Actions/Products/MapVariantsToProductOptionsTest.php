@@ -192,4 +192,46 @@ it('keeps unmatched permutations without binding the first variant when fillMiss
 
     expect($unmatched->pluck('sku')->all())->each->toBeNull();
     expect($unmatched->pluck('copied_id')->unique()->all())->toBe([10]);
+
+    // New combinations start with no stock, not the copied sibling's 5.
+    expect($unmatched->pluck('stock')->all())->each->toBe(0);
+});
+
+it('does not give a split-off copy the source variant stock', function () {
+    // Adding a Colour option matches the one existing variant twice: the
+    // first permutation keeps it, the second becomes a copy. The copy must
+    // not inherit the source's stock, or saving it would book the same
+    // physical units a second time.
+    $optionValues = [
+        'Format' => [
+            'A',
+        ],
+        'Colour' => [
+            'Red',
+            'Blue',
+        ],
+    ];
+
+    $variants = [
+        [
+            'id' => 10,
+            'sku' => 'FORMAT-A',
+            'price' => 1,
+            'stock' => 7,
+            'values' => [
+                'Format' => 'A',
+            ],
+        ],
+    ];
+
+    $result = MapVariantsToProductOptions::map($optionValues, $variants);
+
+    expect($result)->toHaveCount(2);
+
+    $kept = collect($result)->first(fn (array $row) => $row['variant_id'] === 10);
+    $copy = collect($result)->first(fn (array $row) => $row['copied_id'] === 10);
+
+    expect($kept['stock'])->toBe(7)
+        ->and($copy['variant_id'])->toBeNull()
+        ->and($copy['stock'])->toBe(0);
 });

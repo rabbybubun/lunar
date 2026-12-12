@@ -58,6 +58,7 @@ class MapVariantsToProductOptions implements MapsVariantsToProductOptions
 
             $variantId = $variant['id'] ?? null;
             $sku = $variant['sku'] ?? null;
+            $stock = $variant['stock'] ?? 0;
             $copiedFrom = null;
             $shouldFill = true;
 
@@ -79,6 +80,10 @@ class MapVariantsToProductOptions implements MapsVariantsToProductOptions
                     $sku = $existing['sku'].'-'.implode('-', array_values($diff));
                     $variantId = null;
                     $copiedFrom = $variant['id'];
+                    // The copy is a new variant with no stock levels behind
+                    // it; giving it the source's stock would book the same
+                    // physical units a second time when it is saved.
+                    $stock = 0;
                 }
 
                 if ($existing && ! $fillMissing) {
@@ -93,7 +98,7 @@ class MapVariantsToProductOptions implements MapsVariantsToProductOptions
                     'copied_id' => $copiedFrom,
                     'sku' => $sku,
                     'price' => $variant['price'] ?? 0,
-                    'stock' => $variant['stock'] ?? 0,
+                    'stock' => $stock,
                     'values' => $permutation,
                 ];
             }

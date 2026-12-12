@@ -84,6 +84,23 @@ class ProductVariant extends Base implements HasThumbnailImage, Purchasable, Tra
     protected $guarded = [];
 
     /**
+     * Cached stock columns, derived from the variant's stock levels,
+     * reservations and order lines. None of those carry over to a replica,
+     * so replication must leave these columns out (see DuplicateProduct and
+     * the product options widget) rather than copy the source's rollup.
+     *
+     * @var list<string>
+     */
+    public const CACHED_STOCK_COLUMNS = [
+        'stock_on_hand',
+        'stock_incoming',
+        'stock_committed',
+        'stock_reserved',
+        'stock_unavailable',
+        'stock_available',
+    ];
+
+    /**
      * {@inheritDoc}
      */
     protected $casts = [

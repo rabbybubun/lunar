@@ -432,7 +432,19 @@ class ProductOptionsWidget extends BaseWidget implements HasActions, HasForms
                     $variantData['copied_id']
                 );
 
-                $variant = $copiedVariant->replicate();
+                // The copy has no stock levels, orders or reservations, so
+                // leave the cached stock rollup out of the replication.
+                // Copying it would make the stock delta below book the
+                // sibling's stock negated (e.g. 0 - 7) as a real movement
+                // on the new variant.
+                $variant = $copiedVariant->replicate(ProductVariant::CACHED_STOCK_COLUMNS);
+
+                // Excluded columns are unset in memory until a refresh;
+                // zero them so the delta is computed against 0.
+                foreach (ProductVariant::CACHED_STOCK_COLUMNS as $column) {
+                    $variant->setAttribute($column, 0);
+                }
+
                 $variant->save();
 
                 $basePrice = $copiedVariant->basePrices->first()->replicate();
@@ -444,7 +456,7 @@ class ProductOptionsWidget extends BaseWidget implements HasActions, HasForms
 
             // Stock is ledger-derived now — reconcile on_hand at the default
             // location with a movement rather than writing the column.
-            $stockDelta = (int) ($variantData['stock'] ?? 0) - $variant->stock_on_hand;
+            $stockDelta = (int) ($variantData['stock'] ?? 0) - (int) $variant->stock_on_hand;
 
             if ($stockDelta !== 0) {
                 $variant->adjustStock(Location::getDefault(), $stockDelta, StockMovementType::Adjustment);

@@ -27,14 +27,7 @@ class DuplicateProduct implements DuplicatesProduct
      *
      * @var list<string>
      */
-    protected const CACHED_STOCK_COLUMNS = [
-        'stock_on_hand',
-        'stock_incoming',
-        'stock_committed',
-        'stock_reserved',
-        'stock_unavailable',
-        'stock_available',
-    ];
+    protected const CACHED_STOCK_COLUMNS = ProductVariant::CACHED_STOCK_COLUMNS;
 
     public function __construct(
         protected SyncsStockCommitment $syncStockCommitment,
