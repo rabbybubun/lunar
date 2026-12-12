@@ -26,7 +26,7 @@ class ShippingBreakdown implements CastsAttributes, SerializesCastableAttributes
         $breakdown = new \Lunar\Core\ValueObjects\Cart\ShippingBreakdown;
 
         $breakdown->items = collect(
-            json_decode($value, false)
+            json_decode($value ?? '[]', false)
         )->mapWithKeys(function ($shipping, $key) {
             $currency = Currency::whereCode($shipping->currency->code)->first();
 

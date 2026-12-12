@@ -13,7 +13,7 @@ class TaxZoneFactory extends BaseFactory
     {
         return [
             'public_id' => (string) Str::ulid(),
-            'name' => $this->faker->name,
+            'name' => $this->faker->name(),
             'zone_type' => $this->faker->randomElement(['country', 'postcode', 'state']),
             'active' => true,
             'default' => true,

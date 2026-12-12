@@ -25,8 +25,8 @@ class CollectionFactory extends BaseFactory
             'collection_group_id' => CollectionGroup::factory(),
             'handle' => Str::slug($name.' '.$this->faker->unique()->numberBetween(1, 9999999)),
             'name' => collect(['en' => $name]),
-            'description' => collect(['en' => $this->faker->paragraph]),
-            'short_description' => collect(['en' => $this->faker->sentence]),
+            'description' => collect(['en' => $this->faker->paragraph()]),
+            'short_description' => collect(['en' => $this->faker->sentence()]),
             'attribute_data' => collect(),
         ];
     }

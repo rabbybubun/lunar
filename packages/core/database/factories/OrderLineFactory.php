@@ -24,8 +24,8 @@ class OrderLineFactory extends BaseFactory
             // Defaults to its requires_shipping value so existing tests (and an
             // explicit requires_shipping override) keep behaving as before.
             'requires_fulfilment' => fn (array $attributes) => $attributes['requires_shipping'] ?? (($attributes['type'] ?? 'physical') === 'physical'),
-            'description' => $this->faker->sentence,
-            'option' => $this->faker->word,
+            'description' => $this->faker->sentence(),
+            'option' => $this->faker->word(),
             'identifier' => Str::random(),
             'unit_price' => $this->faker->numberBetween(1, 5000),
             'unit_quantity' => 1,

@@ -17,7 +17,7 @@ class TaxZonePostcodeFactory extends BaseFactory
             'public_id' => (string) Str::ulid(),
             'tax_zone_id' => TaxZone::factory(),
             'country_id' => Country::factory(),
-            'postcode' => $this->faker->postcode,
+            'postcode' => $this->faker->postcode(),
         ];
     }
 }

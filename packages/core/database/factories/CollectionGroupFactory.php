@@ -11,7 +11,7 @@ class CollectionGroupFactory extends BaseFactory
 
     public function definition(): array
     {
-        $name = $this->faker->unique()->word;
+        $name = $this->faker->unique()->word();
 
         return [
             'public_id' => (string) Str::ulid(),

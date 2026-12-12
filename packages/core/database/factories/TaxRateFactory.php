@@ -15,7 +15,7 @@ class TaxRateFactory extends BaseFactory
         return [
             'public_id' => (string) Str::ulid(),
             'tax_zone_id' => TaxZone::factory(),
-            'name' => $this->faker->name,
+            'name' => $this->faker->name(),
             'priority' => $this->faker->numberBetween(1, 50),
         ];
     }

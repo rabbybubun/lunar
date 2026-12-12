@@ -12,7 +12,7 @@ class StateFactory extends BaseFactory
     public function definition(): array
     {
         return [
-            'name' => $this->faker->country,
+            'name' => $this->faker->country(),
             'code' => Str::random(),
         ];
     }

@@ -14,7 +14,7 @@ class ProductOptionValueFactory extends BaseFactory
         return [
             'public_id' => (string) Str::ulid(),
             'name' => [
-                'en' => $this->faker->name,
+                'en' => $this->faker->name(),
             ],
         ];
     }

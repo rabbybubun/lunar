@@ -19,8 +19,8 @@ class ProductFactory extends BaseFactory
             'status' => 'published',
             'brand_id' => Brand::factory(),
             'name' => collect(['en' => $this->faker->words(3, true)]),
-            'description' => collect(['en' => $this->faker->paragraph]),
-            'short_description' => collect(['en' => $this->faker->sentence]),
+            'description' => collect(['en' => $this->faker->paragraph()]),
+            'short_description' => collect(['en' => $this->faker->sentence()]),
             'attribute_data' => collect(),
         ];
     }

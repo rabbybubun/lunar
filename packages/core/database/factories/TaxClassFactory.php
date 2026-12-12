@@ -13,7 +13,7 @@ class TaxClassFactory extends BaseFactory
     {
         return [
             'public_id' => (string) Str::ulid(),
-            'name' => $this->faker->name,
+            'name' => $this->faker->name(),
             'default' => false,
         ];
     }

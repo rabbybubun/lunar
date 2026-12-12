@@ -26,7 +26,7 @@ class TaxBreakdown implements CastsAttributes, SerializesCastableAttributes
         $breakdown = new \Lunar\Core\ValueObjects\Cart\TaxBreakdown;
 
         $breakdown->amounts = collect(
-            json_decode($value, false)
+            json_decode($value ?? '[]', false)
         )->mapWithKeys(function ($amount, $key) {
             $currency = BlinkFacade::once("currency_{$amount->currency_code}", function () use ($amount) {
                 return Currency::whereCode($amount->currency_code)->first();

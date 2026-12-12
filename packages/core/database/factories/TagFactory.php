@@ -13,7 +13,7 @@ class TagFactory extends BaseFactory
     {
         return [
             'public_id' => (string) Str::ulid(),
-            'value' => $this->faker->word,
+            'value' => $this->faker->word(),
         ];
     }
 }

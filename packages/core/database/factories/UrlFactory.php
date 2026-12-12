@@ -15,7 +15,7 @@ class UrlFactory extends BaseFactory
     {
         return [
             'public_id' => (string) Str::ulid(),
-            'slug' => $this->faker->slug,
+            'slug' => $this->faker->slug(),
             'default' => true,
             'language_id' => Language::factory(),
             'element_type' => Product::morphName(),

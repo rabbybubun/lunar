@@ -23,8 +23,8 @@ class BrandFactory extends BaseFactory
             'name' => $name,
             'handle' => Str::slug($name.' '.$this->faker->unique()->numberBetween(1, 9999999)),
             'status' => Active::$name,
-            'description' => collect(['en' => $this->faker->paragraph]),
-            'short_description' => collect(['en' => $this->faker->sentence]),
+            'description' => collect(['en' => $this->faker->paragraph()]),
+            'short_description' => collect(['en' => $this->faker->sentence()]),
         ];
     }
 

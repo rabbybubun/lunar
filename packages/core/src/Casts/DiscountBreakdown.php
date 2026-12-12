@@ -25,7 +25,7 @@ class DiscountBreakdown implements CastsAttributes
         $currency = $model->currency ?: Currency::getDefault();
 
         return collect(
-            json_decode($value, false)
+            json_decode($value ?? '[]', false)
         )->map(function ($breakdown) use ($currency) {
             $breakdown->total = new PriceValue((int) $breakdown->total, $currency);
             $breakdown->lines = collect($breakdown->lines)->map(function ($line) {

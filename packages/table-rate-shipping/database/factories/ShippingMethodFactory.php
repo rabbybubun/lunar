@@ -13,9 +13,9 @@ class ShippingMethodFactory extends Factory
     {
         return [
             'name' => $this->faker->name(),
-            'description' => $this->faker->sentence,
+            'description' => $this->faker->sentence(),
             'driver' => 'ship-by',
-            'code' => $this->faker->word,
+            'code' => $this->faker->word(),
             'enabled' => true,
             'data' => [],
         ];

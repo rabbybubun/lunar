@@ -22,7 +22,7 @@ class TransactionFactory extends BaseFactory
             'reference' => $this->faker->unique()->regexify('[A-Z]{8}'),
             'status' => 'settled',
             'notes' => null,
-            'card_type' => $this->faker->creditCardType,
+            'card_type' => $this->faker->creditCardType(),
             'last_four' => $this->faker->numberBetween(1000, 9999),
             'meta' => null,
         ];

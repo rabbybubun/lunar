@@ -12,7 +12,7 @@ class ShippingZonePostcodeFactory extends Factory
     public function definition(): array
     {
         return [
-            'postcode' => $this->faker->postcode,
+            'postcode' => $this->faker->postcode(),
         ];
     }
 }

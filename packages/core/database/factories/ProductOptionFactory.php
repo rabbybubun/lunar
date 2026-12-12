@@ -13,7 +13,7 @@ class ProductOptionFactory extends BaseFactory
 
     public function definition(): array
     {
-        $name = $this->faker->name;
+        $name = $this->faker->name();
 
         return [
             'public_id' => (string) Str::ulid(),

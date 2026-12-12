@@ -14,7 +14,7 @@ class DiscountFactory extends BaseFactory
 
     public function definition(): array
     {
-        $name = $this->faker->unique()->name;
+        $name = $this->faker->unique()->name();
 
         return [
             'public_id' => (string) Str::ulid(),

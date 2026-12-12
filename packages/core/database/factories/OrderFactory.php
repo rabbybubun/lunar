@@ -19,7 +19,7 @@ class OrderFactory extends BaseFactory
         return [
             'public_id' => (string) Str::ulid(),
             'channel_id' => Channel::factory(),
-            'new_customer' => $this->faker->boolean,
+            'new_customer' => $this->faker->boolean(),
             'user_id' => null,
             'reference' => $this->faker->unique()->regexify('[A-Z]{8}'),
             'sub_total' => $total - $taxTotal,
