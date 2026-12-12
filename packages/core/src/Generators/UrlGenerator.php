@@ -41,9 +41,9 @@ class UrlGenerator
     {
         $this->model = $model;
 
-        if (! $model->urls->count() &&
-            $name = $model->translate('name')
-        ) {
+        $name = $model->translate('name');
+
+        if (! $model->urls->count() && filled($name)) {
             $this->createUrl(
                 $name
             );
@@ -58,7 +58,13 @@ class UrlGenerator
      */
     protected function createUrl($value)
     {
-        $uniqueSlug = $this->getUniqueSlug(Str::slug($value));
+        $slug = Str::slug($value);
+
+        if ($slug === '') {
+            return;
+        }
+
+        $uniqueSlug = $this->getUniqueSlug($slug);
 
         $this->model->urls()->create([
             'default' => true,

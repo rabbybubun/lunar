@@ -103,3 +103,28 @@ test('column_will_be_used_if_not_set_in_attributes', function () {
     expect($brand->defaultUrl)
         ->first()->slug->toBe('column-brand-name');
 });
+
+test('generates a url for a product named "0"', function () {
+    Language::factory()->create(['default' => true]);
+
+    Config::set('lunar.urls.generator', UrlGenerator::class);
+
+    $product = Product::factory()->create([
+        'name' => collect(['en' => '0']),
+    ]);
+
+    expect($product->refresh()->urls)->toHaveCount(1)
+        ->and($product->urls->first()->slug)->toBe('0');
+});
+
+test('does not generate a url with an empty slug for a symbol-only name', function () {
+    Language::factory()->create(['default' => true]);
+
+    Config::set('lunar.urls.generator', UrlGenerator::class);
+
+    $product = Product::factory()->create([
+        'name' => collect(['en' => '!!!']),
+    ]);
+
+    expect($product->refresh()->urls)->toHaveCount(0);
+});
